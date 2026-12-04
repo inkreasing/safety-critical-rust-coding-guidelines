@@ -389,12 +389,12 @@ Table 2 – Guidelines additionally applicable in the presence of unsafe code
      -
      -
      -
-     - The module and crate systems of Rust make this practically impossible; if you were to define two types with the same names in different files, when calling them you'd still need to do something like ``let x = foo1::Struct`` and ``let y = foo2::Struct``, otherwise the compiler wouldn't allow a more "global" call of ``use foo1::Struct; use foo2::Struct`` due to ambiguity. HOWEVER, in the case of unsafe Rust/FFI, ``#[unsafe(no_mangle)]`` or ``extern`` can lead to potential issues.
+     - Fully applies to rust that uses ``extern``, ``no_mangle`` or similar. Those are only availabe in unsafe, so doesn't map to safe rust.
    * - Rule 6.2.2
      - Rule 8.3 (closely related)
      -
      -
-     - MISRA C mapping, FFI: an extern declaration shall have a type compatible with the C declaration. Besides that Rust does not separate declaration and definition of functions
+     - MISRA C mapping. Fully applies to rust that uses ``extern``, ``no_mangle`` or similar. Those are only available in unsafe, so doesn't map to safe rust.
    * - Rule 6.8.1
      -
      -
